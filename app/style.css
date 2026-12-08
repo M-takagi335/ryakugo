@@ -90,11 +90,29 @@ mark { color: var(--ink); background: var(--mark); border-radius: 3px; padding-b
 #reset { margin-left: auto; flex-shrink: 0; }
 #storage-status { margin-top: 1rem; }
 #dictionary { max-width: 850px; margin: auto; }
-.dictionary-title { display: flex; align-items: baseline; gap: 16px; }
+.dictionary-title { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+.dictionary-title h1 { margin: 0; }
 #entry-count { color: var(--muted); font-size: .9rem; }
 .dictionary-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
-.backup { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
-.backup button { font-size: .78rem; }
+.data-menu { position: relative; margin-left: auto; white-space: nowrap; }
+.data-menu summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: .5rem .7rem;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--paper);
+  list-style: none; cursor: pointer; font-size: .82rem; font-weight: 650;
+}
+.data-menu summary::-webkit-details-marker { display: none; }
+.data-menu summary::after {
+  content: ""; width: .42em; height: .42em; border: solid currentColor; border-width: 0 1px 1px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+.data-menu[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.data-actions {
+  position: absolute; z-index: 1; top: calc(100% + 7px); right: 0;
+  display: grid; min-width: 172px; padding: 5px; border: 1px solid var(--line);
+  border-radius: 12px; background: var(--paper); box-shadow: 0 8px 22px #142b2126;
+}
+.data-actions button { border: 0; border-radius: 7px; text-align: left; font-size: .86rem; }
+#dictionary-status:not(:empty) { margin-top: 12px; }
 #entries { margin-top: 20px; }
 .entry-group { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
 .entry-group h2 { font: 700 1.05rem var(--serif); margin-top: 18px; }

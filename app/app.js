@@ -38,6 +38,7 @@ function route() {
   const dictionary = location.hash === '#dictionary';
   $('generate').hidden = dictionary;
   $('dictionary').hidden = !dictionary;
+  if (!dictionary) $('data-menu').open = false;
   for (const page of ['generate', 'dictionary']) {
     const link = $('nav-' + page);
     if (page === (dictionary ? 'dictionary' : 'generate')) link.setAttribute('aria-current', 'page');
@@ -542,6 +543,23 @@ function download(name, type, text) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+const dataMenu = $('data-menu');
+function closeDataMenu() {
+  dataMenu.open = false;
+  dataMenu.querySelector('summary').focus();
+}
+document.addEventListener('click', event => {
+  if (dataMenu.open && !dataMenu.contains(event.target)) dataMenu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && dataMenu.open && !$('detail').open) {
+    event.preventDefault();
+    closeDataMenu();
+  }
+});
+dataMenu.querySelector('.data-actions').addEventListener('click', event => {
+  if (event.target.closest('button')) closeDataMenu();
+});
 $('export-json').onclick = () => download('ryakugo.json', 'application/json;charset=utf-8',
   JSON.stringify({ version: 1, entries }, null, 2));
 $('export-csv').onclick = () => {

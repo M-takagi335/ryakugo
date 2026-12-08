@@ -76,16 +76,21 @@
       </div>
     </section>
     <section id="dictionary" hidden>
-      <div class="dictionary-title"><h1>マイ辞書</h1><span id="entry-count"></span></div>
+      <div class="dictionary-title">
+        <h1>マイ辞書</h1><span id="entry-count"></span>
+        <details id="data-menu" class="data-menu">
+          <summary>データ管理</summary>
+          <div class="data-actions">
+            <button id="export-json" type="button">JSONを書き出す</button>
+            <button id="export-csv" type="button">CSVを書き出す</button>
+            <button id="import" type="button">JSONを読み込む</button>
+          </div>
+        </details>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
       <div class="dictionary-tools">
         <input id="search" type="search" aria-label="辞書を検索" placeholder="略語・元の文章を検索">
         <select id="sort" aria-label="表示順"><option value="kana">五十音順</option><option value="recent">登録日時順</option></select>
-      </div>
-      <div class="backup">
-        <button id="export-json" type="button">JSONを書き出す</button>
-        <button id="export-csv" type="button">CSVを書き出す</button>
-        <button id="import" type="button">JSONを読み込む</button>
-        <input id="file" type="file" accept=".json,application/json" hidden>
       </div>
       <p id="dictionary-status" class="status" role="status"></p>
       <div id="entries"></div>
