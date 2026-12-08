@@ -49,7 +49,9 @@ h1 { font: 750 clamp(2rem, 5vw, 3.5rem)/1.15 var(--serif); letter-spacing: .045e
 .workspace { display: grid; gap: 24px; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); align-items: start; }
 .settings { display: grid; gap: 19px; padding: clamp(16px, 2.5vw, 28px); border: 1px solid var(--line); border-radius: 20px; background: var(--paper); }
 .field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-inline-size: 0; }
-.field > label, legend { font-weight: 750; font-size: .88rem; }
+.field > label, .field-heading label, legend { font-weight: 750; font-size: .88rem; }
+.field-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.field-heading .text-button { min-height: 44px; margin-block: -10px; padding-inline: 6px; }
 legend { padding: 0; margin-bottom: 8px; }
 #source-count { float: right; font-size: .8rem; color: var(--muted); font-weight: 500; }
 textarea, input[type="search"], select { width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: .7rem .8rem; background: var(--canvas); }

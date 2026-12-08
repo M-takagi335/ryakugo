@@ -68,6 +68,7 @@ function refreshFields() {
   const { letters } = readingInfo();
   const length = Number($('length').value);
   $('source-count').textContent = letters.length + '文字';
+  $('clear-input').disabled = !$('original').value && !$('reading').value;
   $('length').max = Math.max(1, letters.length);
   $('less').disabled = length <= 1;
   $('more').disabled = length >= letters.length;
@@ -336,6 +337,14 @@ function cancelConversion() {
   $('convert').disabled = false;
 }
 $('convert').onclick = () => { clearTimeout(convertTimer); convert(); };
+$('clear-input').onclick = () => {
+  cancelConversion();
+  clearTimeout(generationTimer);
+  $('original').value = '';
+  $('reading').value = '';
+  $('original').focus();
+  settingsChanged();
+};
 $('original').addEventListener('input', event => {
   cancelConversion();
   clearTimeout(generationTimer);
