@@ -15,5 +15,11 @@ const assets = ['./', ...files.map(file => './' + file), './vendor/kuromoji.js',
 const hash = createHash('sha256');
 for (const file of assets.slice(1)) hash.update(await readFile('dist/' + file));
 const worker = await readFile('app/sw.js', 'utf8');
-await writeFile('dist/sw.js', worker.replace('__VERSION__', hash.digest('hex').slice(0, 16))
-  .replace('/* assets */[]', JSON.stringify(assets)));
+hash.update(worker);
+const version = hash.digest('hex').slice(0, 16);
+const versioned = path => path + '?v=' + version;
+const entrypoints = new Set(['./style.css', './app.js']);
+const html = await readFile('dist/index.html', 'utf8');
+await writeFile('dist/index.html', html.replace(/\.\/(?:style\.css|app\.js)/g, versioned));
+await writeFile('dist/sw.js', worker.replace('__VERSION__', version)
+  .replace('/* assets */[]', JSON.stringify(assets.map(path => entrypoints.has(path) ? versioned(path) : path))));
